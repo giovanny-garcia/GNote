@@ -1,0 +1,33 @@
+{
+  "name": "@gnote/datasets",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Interchangeable dataset codecs (CSV/TSV/JSON/JSONL/YAML/Markdown) and note import/export.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/giovanny-garcia/GNote.git",
+    "directory": "packages/datasets"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@gnote/core": "0.2.0",
+    "csv-parse": "^7.0.3",
+    "csv-stringify": "^6.6.0",
+    "yaml": "^2.8.2"
+  }
+}

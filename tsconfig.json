@@ -1,0 +1,14 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/core" },
+    { "path": "packages/graph" },
+    { "path": "packages/search" },
+    { "path": "packages/variables" },
+    { "path": "packages/datasets" },
+    { "path": "packages/render" },
+    { "path": "packages/workspace" },
+    { "path": "packages/cli" },
+    { "path": "packages/server" }
+  ]
+}

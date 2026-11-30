@@ -1,0 +1,30 @@
+{
+  "name": "@gnote/graph",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Link graph: backlinks, red links, typed relations, neighbourhoods, DOT/JSON export.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/giovanny-garcia/GNote.git",
+    "directory": "packages/graph"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@gnote/core": "0.2.0"
+  }
+}

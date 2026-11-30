@@ -1,0 +1,34 @@
+{
+  "name": "@gnote/variables",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Variable flow: frontmatter fields, computed =expressions, cross-note references and {{interpolation}}.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/giovanny-garcia/GNote.git",
+    "directory": "packages/variables"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@gnote/core": "0.2.0"
+  },
+  "devDependencies": {
+    "@gnote/graph": "0.2.0",
+    "@gnote/search": "0.2.0"
+  }
+}

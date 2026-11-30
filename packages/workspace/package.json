@@ -1,0 +1,35 @@
+{
+  "name": "@gnote/workspace",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Composition root wiring vault, graph, search, variables and renderer together with live reload.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/giovanny-garcia/GNote.git",
+    "directory": "packages/workspace"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@gnote/core": "0.2.0",
+    "@gnote/graph": "0.2.0",
+    "@gnote/search": "0.2.0",
+    "@gnote/variables": "0.2.0",
+    "@gnote/datasets": "0.2.0",
+    "@gnote/render": "0.2.0"
+  }
+}

@@ -1,0 +1,25 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write # needed to upload NSIS artifacts to the GitHub Release
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Build installer + publish to GitHub Releases
+        run: npm run dist:publish -w @gnote/desktop
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

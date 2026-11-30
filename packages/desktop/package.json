@@ -1,0 +1,81 @@
+{
+  "name": "@gnote/desktop",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Electron desktop shell for GNote \u00e2\u20ac\u201d packaged installer with one-click updates from GitHub Releases.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/giovanny-garcia/GNote.git",
+    "directory": "packages/desktop"
+  },
+  "type": "module",
+  "main": "main.cjs",
+  "scripts": {
+    "bundle": "esbuild src/server-entry.ts --bundle --platform=node --format=cjs --target=node20 --outfile=server-bundle.cjs",
+    "start": "npm run bundle && electron .",
+    "dist": "npm run bundle && electron-builder",
+    "dist:publish": "npm run bundle && electron-builder --publish always"
+  },
+  "dependencies": {
+    "@gnote/server": "0.2.0",
+    "@gnote/workspace": "0.2.0",
+    "electron-updater": "^6.6.2"
+  },
+  "devDependencies": {
+    "electron": "^42.11.18",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.25.10"
+  },
+  "build": {
+    "appId": "com.gnote.app",
+    "productName": "GNote",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.cjs",
+      "server-bundle.cjs"
+    ],
+    "fileAssociations": [
+      {
+        "ext": "md",
+        "name": "Markdown Document",
+        "description": "Markdown document",
+        "role": "Editor"
+      },
+      {
+        "ext": "markdown",
+        "name": "Markdown Document",
+        "description": "Markdown document",
+        "role": "Editor"
+      }
+    ],
+    "extraResources": [
+      {
+        "from": "../web/dist",
+        "to": "web"
+      },
+      {
+        "from": "../../examples/vault",
+        "to": "vault-template"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "artifactName": "GNote-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "giovanny-garcia",
+      "repo": "GNote"
+    }
+  }
+}

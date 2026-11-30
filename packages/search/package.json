@@ -1,0 +1,32 @@
+{
+  "name": "@gnote/search",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Full-text + structured query search over a vault.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/giovanny-garcia/GNote.git",
+    "directory": "packages/search"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@gnote/core": "0.2.0",
+    "@gnote/graph": "0.2.0",
+    "minisearch": "^7.2.0"
+  }
+}

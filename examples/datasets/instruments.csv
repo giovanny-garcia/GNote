@@ -1,0 +1,4 @@
+tag,type,range,loop,status
+FT-101,Flow transmitter,0-200 m3/h,Cooling Loop,active
+PT-102,Pressure transmitter,0-10 bar,Cooling Loop,active
+TT-103,Temperature transmitter,-20-80 C,Cooling Loop,spare

@@ -1,0 +1,62 @@
+{
+  "name": "gnote",
+  "version": "0.2.0",
+  "private": true,
+  "description": "A modular, portable Zettelkasten for engineers: plain-Markdown vaults, wiki-style cross-references, variable flow, dataset interchange and fast search.",
+  "license": "MIT",
+  "author": "giovanny-garcia",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/giovanny-garcia/GNote.git"
+  },
+  "bugs": "https://github.com/giovanny-garcia/GNote/issues",
+  "homepage": "https://github.com/giovanny-garcia/GNote#readme",
+  "keywords": [
+    "zettelkasten",
+    "notes",
+    "markdown",
+    "knowledge-base",
+    "pkm",
+    "wiki",
+    "backlinks",
+    "cli",
+    "note-taking"
+  ],
+  "type": "module",
+  "workspaces": [
+    "packages/core",
+    "packages/graph",
+    "packages/search",
+    "packages/variables",
+    "packages/datasets",
+    "packages/render",
+    "packages/workspace",
+    "packages/cli",
+    "packages/server",
+    "packages/web",
+    "packages/desktop"
+  ],
+  "scripts": {
+    "build": "tsc -b && npm run build -w @gnote/web",
+    "typecheck": "tsc -b && npm run typecheck -w @gnote/web",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "gnote": "tsx packages/cli/src/bin.ts",
+    "dev:server": "tsx watch packages/cli/src/bin.ts serve --vault examples/vault",
+    "dev:web": "npm run dev -w @gnote/web",
+    "clean": "tsc -b --clean && rm -rf packages/web/dist",
+    "desktop": "npm run build && npm run start -w @gnote/desktop",
+    "dist": "npm run build && npm run dist -w @gnote/desktop",
+    "arch:check": "node scripts/check-architecture.mjs",
+    "verify": "npm run arch:check && npm run typecheck && npm test && npm run build"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "tsx": "^4.21.0",
+    "typescript": "~5.9.3",
+    "vitest": "^4.0.18"
+  }
+}

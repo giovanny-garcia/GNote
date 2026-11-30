@@ -1,0 +1,17 @@
+---
+id: gnote
+title: GNote
+tags: [meta, project]
+---
+
+# GNote
+
+GNote is the local-first note-taking application used to browse this vault. The Markdown files are the source of truth; the app layers wiki-style links, search, variables, datasets and graph views on top of them.
+
+## Things to try
+
+- Open [[Cooling Plant Wiki]] and follow a few links.
+- Open [[Pump P-101]] and inspect the computed `shaft_kw` property.
+- Open the graph view to see how the notes connect.
+- Import `examples/datasets/instruments.csv` from the Datasets view.
+- Open [[Help]] for the keyboard-driven workflow.

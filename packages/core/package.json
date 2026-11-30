@@ -1,0 +1,30 @@
+{
+  "name": "@gnote/core",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Note model, Markdown/frontmatter parser, wikilink extraction, storage adapters and the Vault.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/giovanny-garcia/GNote.git",
+    "directory": "packages/core"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "yaml": "^2.8.2"
+  }
+}
