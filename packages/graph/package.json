@@ -1,6 +1,6 @@
 {
   "name": "@gnote/graph",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Link graph: backlinks, red links, typed relations, neighbourhoods, DOT/JSON export.",
   "license": "MIT",
@@ -25,6 +25,6 @@
     "node": ">=22.12"
   },
   "dependencies": {
-    "@gnote/core": "0.2.0"
+    "@gnote/core": "0.3.0"
   }
 }

@@ -1,6 +1,6 @@
 {
   "name": "@gnote/cli",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "The gnote command-line interface.",
   "license": "MIT",
@@ -25,10 +25,10 @@
     "node": ">=22.12"
   },
   "dependencies": {
-    "@gnote/core": "0.2.0",
-    "@gnote/datasets": "0.2.0",
-    "@gnote/server": "0.2.0",
-    "@gnote/workspace": "0.2.0",
+    "@gnote/core": "0.3.0",
+    "@gnote/datasets": "0.3.0",
+    "@gnote/server": "0.3.0",
+    "@gnote/workspace": "0.3.0",
     "commander": "^15.0.0"
   },
   "bin": {

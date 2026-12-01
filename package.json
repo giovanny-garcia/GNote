@@ -1,6 +1,6 @@
 {
   "name": "gnote",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "A modular, portable Zettelkasten for engineers: plain-Markdown vaults, wiki-style cross-references, variable flow, dataset interchange and fast search.",
   "license": "MIT",

@@ -1,6 +1,6 @@
 {
   "name": "@gnote/datasets",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Interchangeable dataset codecs (CSV/TSV/JSON/JSONL/YAML/Markdown) and note import/export.",
   "license": "MIT",
@@ -25,7 +25,7 @@
     "node": ">=22.12"
   },
   "dependencies": {
-    "@gnote/core": "0.2.0",
+    "@gnote/core": "0.3.0",
     "csv-parse": "^7.0.3",
     "csv-stringify": "^6.6.0",
     "yaml": "^2.8.2"

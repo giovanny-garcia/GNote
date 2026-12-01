@@ -1,6 +1,6 @@
 {
   "name": "@gnote/workspace",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Composition root wiring vault, graph, search, variables and renderer together with live reload.",
   "license": "MIT",
@@ -25,11 +25,11 @@
     "node": ">=22.12"
   },
   "dependencies": {
-    "@gnote/core": "0.2.0",
-    "@gnote/graph": "0.2.0",
-    "@gnote/search": "0.2.0",
-    "@gnote/variables": "0.2.0",
-    "@gnote/datasets": "0.2.0",
-    "@gnote/render": "0.2.0"
+    "@gnote/core": "0.3.0",
+    "@gnote/graph": "0.3.0",
+    "@gnote/search": "0.3.0",
+    "@gnote/variables": "0.3.0",
+    "@gnote/datasets": "0.3.0",
+    "@gnote/render": "0.3.0"
   }
 }

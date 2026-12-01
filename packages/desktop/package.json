@@ -1,6 +1,6 @@
 {
   "name": "@gnote/desktop",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Electron desktop shell for GNote \u00e2\u20ac\u201d packaged installer with one-click updates from GitHub Releases.",
   "license": "MIT",
@@ -18,8 +18,8 @@
     "dist:publish": "npm run bundle && electron-builder --publish always"
   },
   "dependencies": {
-    "@gnote/server": "0.2.0",
-    "@gnote/workspace": "0.2.0",
+    "@gnote/server": "0.3.0",
+    "@gnote/workspace": "0.3.0",
     "electron-updater": "^6.6.2"
   },
   "devDependencies": {

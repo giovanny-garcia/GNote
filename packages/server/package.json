@@ -1,6 +1,6 @@
 {
   "name": "@gnote/server",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Fastify HTTP API and static host for the web UI.",
   "license": "MIT",
@@ -25,9 +25,9 @@
     "node": ">=22.12"
   },
   "dependencies": {
-    "@gnote/core": "0.2.0",
-    "@gnote/datasets": "0.2.0",
-    "@gnote/workspace": "0.2.0",
+    "@gnote/core": "0.3.0",
+    "@gnote/datasets": "0.3.0",
+    "@gnote/workspace": "0.3.0",
     "fastify": "^5.7.4",
     "@fastify/static": "^10.1.6"
   }

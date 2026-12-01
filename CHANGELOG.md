@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-30
+
+### Added
+
+- Public architecture guide, ADR workflow, fork guide, and maintainer-in-the-loop
+  development checklist.
+- `npm run arch:check` and `npm run verify` to enforce package boundaries and
+  run the standard verification gates.
+- External Markdown file import for "Open with GNote" desktop workflows.
+- GitHub Actions coverage on Ubuntu and Windows with high-severity audit checks.
+
+### Changed
+
+- Upgraded the Electron desktop runtime and aligned development on Node.js 22.12+.
+- Polished graph layout, graph controls, sidebar properties, search result spacing,
+  file inputs, and scrollbars.
+- Reworked the README, demo vault, repository metadata, and package manifests for
+  public use.
+
+### Removed
+
+- Internal development notes and unfinished design proposals from the public tree.
+
 ## [0.2.0] - 2026-10-23
 
 ### Added
@@ -51,5 +74,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fix stale editor text after switching from reading view, a double rename
   on Enter, and task checkbox layout.
 
-[Unreleased]: https://github.com/giovanny-garcia/GNote/compare/v0.2.0...HEAD
-[0.2.0]: https://github.com/giovanny-garcia/GNote/releases/tag/v0.2.0
+[Unreleased]: https://github.com/giovanny-garcia/GNote/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/giovanny-garcia/GNote/releases/tag/v0.3.0

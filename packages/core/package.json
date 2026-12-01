@@ -1,6 +1,6 @@
 {
   "name": "@gnote/core",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Note model, Markdown/frontmatter parser, wikilink extraction, storage adapters and the Vault.",
   "license": "MIT",

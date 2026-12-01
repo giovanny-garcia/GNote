@@ -1,6 +1,6 @@
 {
   "name": "@gnote/render",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Wikipedia-style HTML rendering: wikilinks, red links, transclusion, infobox, TOC, categories.",
   "license": "MIT",
@@ -25,15 +25,15 @@
     "node": ">=22.12"
   },
   "dependencies": {
-    "@gnote/core": "0.2.0",
-    "@gnote/datasets": "0.2.0",
-    "@gnote/graph": "0.2.0",
-    "@gnote/variables": "0.2.0",
+    "@gnote/core": "0.3.0",
+    "@gnote/datasets": "0.3.0",
+    "@gnote/graph": "0.3.0",
+    "@gnote/variables": "0.3.0",
     "markdown-it": "^14.3.3",
     "markdown-it-footnote": "^4.0.0"
   },
   "devDependencies": {
-    "@gnote/search": "0.2.0",
+    "@gnote/search": "0.3.0",
     "@types/markdown-it": "^14.1.2",
     "@types/markdown-it-footnote": "^3.0.4"
   }
