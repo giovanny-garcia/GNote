@@ -30,7 +30,7 @@ Compose `Workspace` and only the capabilities you need. Do not fork `web` or `se
 - Do not let an engine read files directly; go through `Storage`.
 - Do not let the web UI become a second source of truth for vault state.
 - Do not make `core`, engines, or `workspace` depend on Electron, Fastify, Vite, React, or CLI libraries.
-- Keep `.petal` scanning optional. A normal Markdown vault should never require it.
+- Keep external-source scanning optional. A normal Markdown vault should never require `.petal` directories.
 - Keep generated/indexed state disposable. Anything that cannot be rebuilt from Markdown needs an explicit ADR.
 
 ## Suggested first contribution
@@ -47,4 +47,4 @@ Compose `Workspace` and only the capabilities you need. Do not fork `web` or `se
 - Internal class names and file layout may change during boundary cleanup.
 - The HTTP DTOs are route-defined until a formal contracts package or OpenAPI schema exists.
 - Electron update/publish behavior is experimental.
-- `.petal` scanner behavior is a workspace feature, not a general plugin API.
+- The `.petal` external-source scanner is a workspace feature, not a general plugin API.

@@ -82,7 +82,7 @@ The current code is usable, but the target architecture is not fully finished ye
 - `core` currently mixes the domain model, parser, vault index, and filesystem storage. A future refactor should move `FileSystemStorage` into a dedicated storage adapter package while keeping `Storage` and `MemoryStorage` in core/testing infrastructure.
 - `workspace` is a broad composition root. As features grow, split cohesive use cases (note operations, imports, watch/scan, health) instead of letting it become a god object.
 - API DTOs currently live beside Fastify route code. A future `@gnote/contracts` package or OpenAPI schema should become the public transport contract.
-- The scanner/`.petal` import system works, but its naming reflects an internal workflow. Keep it optional and documented; do not let it become required for normal vaults.
+- The external-source scanner currently uses `.petal` drop directories. Keep it optional and documented; do not let it become required for normal vaults, and revisit the public naming before treating it as a stable API.
 - Electron packaging is an entry point, not a dependency of the core product.
 
 ## Verification

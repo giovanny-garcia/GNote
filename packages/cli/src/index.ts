@@ -322,8 +322,8 @@ export function buildCli(): Command {
       const webRoot = [path.resolve(here, "../../web/dist"), path.resolve(here, "../web")].find((p) => existsSync(path.join(p, "index.html")));
       const app = await createServer(ws, {
         webRoot,
-        // /api/context lets the deck point this server at the active project —
-        // docs are then edited in place instead of imported into a petal/ folder.
+        // /api/context lets an external host point this server at the active
+        // project so docs are edited in place instead of imported into a folder.
         openWorkspace: async (root) => {
           const next = await Workspace.open(root);
           if (o.watch) next.watch();

@@ -36,7 +36,7 @@ GNote is functional and usable locally, but it is still an early personal projec
 
 Implemented and covered by tests: vault CRUD, parsing, rename-safe links, backlinks, search, variables, datasets, the HTTP API, and the web workspace. The Electron shell can run and package the app on Windows, but the packaged update flow should still be treated as experimental.
 
-Not built: mobile apps, multiplayer collaboration, hosted sync, end-to-end encryption, and plugin compatibility with Obsidian. The `ghost-pointers` note in the demo vault is a design proposal for portable external references, not a shipped feature.
+Not built: mobile apps, multiplayer collaboration, hosted sync, end-to-end encryption, and plugin compatibility with Obsidian.
 
 ## Tech stack
 

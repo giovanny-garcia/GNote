@@ -367,12 +367,6 @@ node_modules/
 dist/
 *.tsbuildinfo
 .gnote-cache/
-.devin/waves/*/state.json
-.devin/waves/*/status.json
-.devin/waves/*/dashboard.html
-.devin/waves/*/reports/
-.devin/waves/*/watch.log
-.devin/waves/*/watch.lock
 
 # Desktop packaging output
 packages/desktop/release/

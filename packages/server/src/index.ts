@@ -75,7 +75,7 @@ export async function createServer(ws: Workspace, opts: ServerOptions = {}): Pro
   });
 
   // No x-frame-options: localhost-only by design and intended to be embedded
-  // (e.g. the Petal Gear deck frames the web UI on a different origin).
+  // by trusted local launchers or dashboards on a different origin.
   app.addHook("onSend", async (_req, reply) => {
     reply.header("x-content-type-options", "nosniff").header("referrer-policy", "no-referrer");
   });
@@ -88,7 +88,7 @@ export async function createServer(ws: Workspace, opts: ServerOptions = {}): Pro
     petal: { roots: ws.scanner?.roots ?? ws.settings.petalRoots, watching: !!ws.scanner },
   }));
 
-  /** Current project/workspace context. The deck uses this to make GNote edit the active project in place. */
+  /** Current project/workspace context; external hosts can switch it when enabled. */
   app.get("/api/context", async () => ({ root: ws.root ?? null, managed: !!opts.openWorkspace }));
 
   app.post<{ Body: { root: string } }>(

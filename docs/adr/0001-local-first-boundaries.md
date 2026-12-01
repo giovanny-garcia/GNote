@@ -5,7 +5,7 @@
 
 ## Context
 
-GNote is intended to be forkable open-source software, not a private pile of generated code. Vault files need to remain useful outside the app, and contributors need to know which parts are stable contracts versus replaceable implementation details.
+GNote is intended to be forkable open-source software, not an opaque collection of ad hoc prototypes. Vault files need to remain useful outside the app, and contributors need to know which parts are stable contracts versus replaceable implementation details.
 
 The codebase already has useful package seams, but some boundaries are still convenient rather than strict. Without explicit rules, `workspace`, `server`, and `core` can gradually absorb unrelated responsibilities.
 

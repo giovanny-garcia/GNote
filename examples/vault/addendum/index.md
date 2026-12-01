@@ -23,5 +23,3 @@ tag:research
 All pattern notes live under `addendum/patterns/` — atomic notes with intent, when-to-use, trade-offs, and related patterns.
 
 ## Design notes
-
-- [[Ghost Pointers — Design]] — tombstone notes for off-vault sources ("last seen on D:\"), delete policy, vault passports.
