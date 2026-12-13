@@ -1,41 +1,10 @@
 import { syntaxTree } from "@codemirror/language";
-import { type EditorState, type Range, StateEffect, StateField } from "@codemirror/state";
+import { type EditorState, type Range, StateEffect } from "@codemirror/state";
 import { Decoration, type DecorationSet, EditorView, ViewPlugin, type ViewUpdate, WidgetType } from "@codemirror/view";
 import { api, fileUrl } from "../api";
 
 /** Dispatch to rebuild decorations after the vault (notes/attachments) changes. */
 export const refreshPreview = StateEffect.define<null>();
-
-/** Toggle the collapsed frontmatter bar ↔ raw YAML block. */
-export const toggleFrontmatter = StateEffect.define<null>();
-
-const fmExpanded = StateField.define<boolean>({
-  create: () => false,
-  update: (v, tr) => (tr.effects.some((e) => e.is(toggleFrontmatter)) ? !v : v),
-});
-
-/** Frontmatter widgets — block decorations must come from a StateField, not a
- * view plugin, or EditorView construction throws "Block decorations may not be
- * specified via plugins" and the whole pane goes black. */
-const fmDecorations = StateField.define<DecorationSet>({
-  create: (s) => fmDeco(s),
-  update: (v, tr) => {
-    if (!tr.docChanged && !tr.effects.some((e) => e.is(toggleFrontmatter))) return v.map(tr.changes);
-    return fmDeco(tr.state);
-  },
-  provide: (f) => EditorView.decorations.from(f),
-});
-
-function fmDeco(state: EditorState): DecorationSet {
-  const fmEnd = frontmatterEnd(state);
-  if (!fmEnd) return Decoration.none;
-  if (state.field(fmExpanded)) {
-    const out: Range<Decoration>[] = [Decoration.widget({ widget: new FrontmatterWidget(true, ""), side: -1, block: true }).range(0)];
-    for (let l = 1; l <= state.doc.lineAt(fmEnd).number; l++) out.push(lineDeco(l === 1 ? "cm-fm cm-fm-start" : "cm-fm").range(state.doc.line(l).from));
-    return Decoration.set(out, true);
-  }
-  return Decoration.set([Decoration.replace({ widget: new FrontmatterWidget(false, frontmatterSummary(state, fmEnd)), block: true }).range(0, fmEnd)]);
-}
 
 export interface PreviewHost {
   resolveNote(target: string): boolean;
@@ -113,42 +82,6 @@ class ImageWidget extends WidgetType {
   }
 }
 
-/** One-line stand-in for the frontmatter block — click to reveal the raw YAML. */
-class FrontmatterWidget extends WidgetType {
-  constructor(readonly expanded: boolean, readonly summary: string) {
-    super();
-  }
-  eq(o: FrontmatterWidget) {
-    return o.expanded === this.expanded && o.summary === this.summary;
-  }
-  toDOM(view: EditorView) {
-    const el = document.createElement("div");
-    el.className = "cm-fm-bar";
-    el.textContent = this.expanded ? "▾ properties" : `▸ properties · ${this.summary}`;
-    el.title = this.expanded ? "Collapse properties" : "Expand properties (edit frontmatter)";
-    el.addEventListener("mousedown", (e) => {
-      e.preventDefault();
-      view.dispatch({ effects: toggleFrontmatter.of(null) });
-    });
-    return el;
-  }
-  ignoreEvent() {
-    return true;
-  }
-}
-
-/** `id, title, status (+2)` — the field names inside a frontmatter block. */
-function frontmatterSummary(state: EditorState, fmEnd: number): string {
-  const doc = state.doc;
-  const keys: string[] = [];
-  for (let l = 2; l < doc.lineAt(fmEnd).number && keys.length < 40; l++) {
-    const m = /^([\w-]+):/.exec(doc.line(l).text);
-    if (m) keys.push(m[1]);
-  }
-  const shown = keys.slice(0, 5).join(" · ");
-  return keys.length ? `${shown}${keys.length > 5 ? ` (+${keys.length - 5})` : ""}` : "empty";
-}
-
 class NoteEmbedWidget extends WidgetType {
   constructor(readonly target: string, readonly host: PreviewHost) {
     super();
@@ -201,16 +134,6 @@ class NoteEmbedWidget extends WidgetType {
   }
 }
 
-function frontmatterEnd(state: EditorState): number {
-  const doc = state.doc;
-  if (doc.lines < 2 || doc.line(1).text.trimEnd() !== "---") return 0;
-  for (let i = 2; i <= Math.min(doc.lines, 500); i++) {
-    const t = doc.line(i).text.trimEnd();
-    if (t === "---" || t === "...") return doc.line(i).to;
-  }
-  return 0;
-}
-
 const CODE_NODES = new Set(["FencedCode", "InlineCode", "CodeBlock", "CodeText", "CodeInfo"]);
 function inCode(state: EditorState, pos: number): boolean {
   for (let n: ReturnType<ReturnType<typeof syntaxTree>["resolveInner"]> | null = syntaxTree(state).resolveInner(pos, 1); n; n = n.parent) if (CODE_NODES.has(n.name)) return true;
@@ -227,16 +150,11 @@ function build(view: EditorView, host: PreviewHost, live: boolean): DecorationSe
   const isActive = (pos: number) => active.has(doc.lineAt(pos).number);
   const rendered = (pos: number) => live && !isActive(pos);
 
-  // Frontmatter lines are decorated by fmDecorations (a StateField — block
-  // replaces can't come from this plugin). fmEnd still guards the loops below.
-  const fmEnd = frontmatterEnd(state);
-
   for (const { from, to } of view.visibleRanges) {
     syntaxTree(state).iterate({
       from,
       to,
       enter: (node) => {
-        if (node.name !== "Document" && node.from < fmEnd) return false;
         const name = node.name;
         const m = /^ATXHeading(\d)$/.exec(name) ?? /^SetextHeading(\d)$/.exec(name);
         if (m) {
@@ -323,7 +241,6 @@ function build(view: EditorView, host: PreviewHost, live: boolean): DecorationSe
     for (let pos = from; pos <= to; ) {
       const line = doc.lineAt(pos);
       pos = line.to + 1;
-      if (line.to <= fmEnd) continue;
       const text = line.text;
       const at = (i: number) => line.from + i;
       for (const mm of text.matchAll(/%%.*?%%/g)) out.push(Decoration.mark({ class: "cm-md-comment" }).range(at(mm.index), at(mm.index + mm[0].length)));
@@ -387,7 +304,7 @@ export function livePreview(host: PreviewHost, live: boolean) {
         this.decorations = build(view, host, live);
       }
       update(u: ViewUpdate) {
-        if (u.docChanged || u.selectionSet || u.viewportChanged || u.focusChanged || u.state.field(fmExpanded) !== u.startState.field(fmExpanded) || syntaxTree(u.startState) !== syntaxTree(u.state) || u.transactions.some((tr) => tr.effects.some((e) => e.is(refreshPreview))))
+        if (u.docChanged || u.selectionSet || u.viewportChanged || u.focusChanged || syntaxTree(u.startState) !== syntaxTree(u.state) || u.transactions.some((tr) => tr.effects.some((e) => e.is(refreshPreview))))
           this.decorations = build(u.view, host, live);
       }
     },
@@ -420,5 +337,5 @@ export function livePreview(host: PreviewHost, live: boolean) {
       return false;
     },
   });
-  return [fmExpanded, fmDecorations, plugin, clicks];
+  return [plugin, clicks];
 }

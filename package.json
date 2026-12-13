@@ -1,6 +1,6 @@
 {
   "name": "gnote",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "description": "A modular, portable Zettelkasten for engineers: plain-Markdown vaults, wiki-style cross-references, variable flow, dataset interchange and fast search.",
   "license": "MIT",
@@ -55,8 +55,12 @@
   },
   "devDependencies": {
     "@types/node": "^22.20.5",
+    "electron-builder": "^26.0.12",
     "tsx": "^4.21.0",
     "typescript": "~5.9.3",
     "vitest": "^4.0.18"
+  },
+  "overrides": {
+    "tar": "8.1.8"
   }
 }

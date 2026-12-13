@@ -221,9 +221,7 @@ code { font-family: var(--font-mono); font-size: 0.875em; }
 .editor .cm-h4 { font-size: 1.15em; }
 .editor .cm-h5 { font-size: 1.05em; }
 .editor .cm-h6 { font-size: 1em; color: var(--text-muted); }
-.editor .cm-fm { font-family: var(--font-mono); font-size: 0.82em; color: var(--text-muted); background: var(--background-primary-alt); }
-.editor .cm-fm * { color: var(--text-muted) !important; font-weight: 400 !important; font-size: 1em !important; }
-.editor .cm-fm-start { border-top-left-radius: var(--radius-s); border-top-right-radius: var(--radius-s); }
+.note-properties pre { margin: 0 0 6px; padding: 4px 8px; white-space: pre-wrap; overflow-wrap: anywhere; font: 0.82em var(--font-mono); color: var(--text-muted); background: var(--background-primary-alt); border-radius: var(--radius-s); }
 .cm-fm-bar { font-family: var(--font-mono); font-size: 0.78em; color: var(--text-muted); background: var(--background-primary-alt); padding: 3px 8px; border-radius: var(--radius-s); margin: 2px 0 6px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border: 1px solid var(--background-modifier-border); user-select: none; }
 .cm-fm-bar:hover { color: var(--text-accent); border-color: var(--text-accent); }
 .editor .cm-inline-code { background: var(--code-bg); border-radius: 3px; padding: 0.1em 0.25em; font-size: 0.88em; }

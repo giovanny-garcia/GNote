@@ -4,13 +4,14 @@ import { markdown, markdownLanguage } from "@codemirror/lang-markdown";
 import { HighlightStyle, indentOnInput, syntaxHighlighting } from "@codemirror/language";
 import { languages } from "@codemirror/language-data";
 import { highlightSelectionMatches, search, searchKeymap } from "@codemirror/search";
-import { Compartment, EditorState } from "@codemirror/state";
+import { Annotation, Compartment, EditorState, Transaction } from "@codemirror/state";
 import { drawSelection, dropCursor, EditorView, keymap, placeholder } from "@codemirror/view";
 import { tags as t } from "@lezer/highlight";
 import { useEffect, useRef } from "react";
 import { api } from "../api";
 import { attempt, cache, useVault } from "../vault";
 import { tagCompletion, wikilinkCompletion } from "./complete";
+import { joinNoteText, splitNoteText } from "./noteText";
 import { livePreview, refreshPreview, type PreviewHost } from "./livePreview";
 
 const highlight = HighlightStyle.define([
@@ -33,6 +34,8 @@ const highlight = HighlightStyle.define([
 
 /** Most recently focused editor, used by commands such as "Insert template". */
 export const activeEditor: { view?: EditorView; noteId?: string } = {};
+
+const syncNoteText = Annotation.define<boolean>();
 
 const basename = (p: string) => p.slice(p.lastIndexOf("/") + 1);
 
@@ -59,11 +62,12 @@ export interface EditorProps {
 }
 
 export function Editor({ noteId, value, live, host, onChange, onSave, onReady }: EditorProps) {
+  const { properties, body } = splitNoteText(value);
   const el = useRef<HTMLDivElement>(null);
   const view = useRef<EditorView>(undefined);
   const mode = useRef(new Compartment());
-  const cb = useRef({ onChange, onSave, host });
-  cb.current = { onChange, onSave, host };
+  const cb = useRef({ onChange, onSave, host, properties });
+  cb.current = { onChange, onSave, host, properties };
 
   useEffect(() => {
     const proxyHost: PreviewHost = {
@@ -75,7 +79,7 @@ export function Editor({ noteId, value, live, host, onChange, onSave, onReady }:
     const v = new EditorView({
       parent: el.current!,
       state: EditorState.create({
-        doc: value,
+        doc: body,
         extensions: [
           history(),
           drawSelection(),
@@ -100,7 +104,9 @@ export function Editor({ noteId, value, live, host, onChange, onSave, onReady }:
           ]),
           mode.current.of(livePreview(proxyHost, live)),
           EditorView.updateListener.of((u) => {
-            if (u.docChanged) cb.current.onChange(u.state.doc.toString());
+            if (u.docChanged && u.transactions.some((tr) => tr.docChanged && !tr.annotation(syncNoteText))) {
+              cb.current.onChange(joinNoteText(cb.current.properties, u.state.doc.toString()));
+            }
             if (u.focusChanged && u.view.hasFocus) {
               activeEditor.view = u.view;
               activeEditor.noteId = noteId;
@@ -156,10 +162,25 @@ export function Editor({ noteId, value, live, host, onChange, onSave, onReady }:
 
   useEffect(() => {
     const v = view.current;
-    if (!v || v.state.doc.toString() === value) return;
-    const head = Math.min(v.state.selection.main.head, value.length);
-    v.dispatch({ changes: { from: 0, to: v.state.doc.length, insert: value }, selection: { anchor: head } });
-  }, [value]);
+    if (!v) return;
+    const doc = v.state.toText(body);
+    if (v.state.doc.eq(doc)) return;
+    v.dispatch({
+      changes: { from: 0, to: v.state.doc.length, insert: doc },
+      selection: { anchor: Math.min(v.state.selection.main.head, doc.length) },
+      annotations: [syncNoteText.of(true), Transaction.addToHistory.of(false)],
+    });
+  }, [body]);
 
-  return <div className={`editor ${live ? "is-live-preview" : "is-source-mode"}`} ref={el} />;
+  return (
+    <>
+      {properties && (
+        <details className="note-properties" key={noteId}>
+          <summary className="cm-fm-bar">Properties</summary>
+          <pre>{properties.trimEnd()}</pre>
+        </details>
+      )}
+      <div className={`editor ${live ? "is-live-preview" : "is-source-mode"}`} ref={el} />
+    </>
+  );
 }
