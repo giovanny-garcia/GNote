@@ -47,10 +47,9 @@ function Shell() {
   const vaultName = vault.root.split(/[\\/]/).filter(Boolean).pop() ?? "vault";
 
   return (
-    <div className="app-container">
+    <div className={`app-container${layout.rightOpen ? " has-right-sidebar" : ""}`}>
       <div className="workspace-ribbon">
         <button className="clickable-icon" aria-expanded={layout.leftOpen} title="Toggle left sidebar" onClick={() => patch({ leftOpen: !layout.leftOpen })}><Icon name="sidebar-left" size={18} /></button>
-        <button id="right-sidebar-toggle" className="clickable-icon" aria-expanded={layout.rightOpen} title="Toggle right sidebar (Ctrl+Shift+R)" onClick={() => patch({ rightOpen: !layout.rightOpen })}><Icon name="sidebar-right" size={18} /></button>
         <button className="clickable-icon" title="Open quick switcher (Ctrl+O)" onClick={quickSwitcher}><Icon name="search" size={18} /></button>
         <button className="clickable-icon" title="Open graph view (Ctrl+G)" onClick={() => open({ type: "graph" })}><Icon name="graph" size={18} /></button>
         <button className="clickable-icon" title="Open today's daily note (Alt+D)" onClick={() => void openDaily()}><Icon name="calendar" size={18} /></button>
@@ -74,10 +73,20 @@ function Shell() {
         ))}
       </div>
       {layout.rightOpen && (
-        <div className="workspace-split mod-right-split">
+        <div className="workspace-split mod-right-split" id="right-sidebar">
           <RightSidebar />
         </div>
       )}
+      <button
+        type="button"
+        className="clickable-icon right-sidebar-toggle"
+        aria-expanded={layout.rightOpen}
+        aria-controls={layout.rightOpen ? "right-sidebar" : undefined}
+        title={layout.rightOpen ? "Collapse right sidebar (Ctrl+Shift+R)" : "Expand right sidebar (Ctrl+Shift+R)"}
+        onClick={() => patch({ rightOpen: !layout.rightOpen })}
+      >
+        <Icon name="sidebar-right" size={18} />
+      </button>
       <StatusBar />
       <ModalHost />
       <MenuHost />

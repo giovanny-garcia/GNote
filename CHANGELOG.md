@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Right sidebar controls for collapsing and reopening the panel.
+- A persistent top-right toggle for collapsing and reopening the right sidebar.
 - A persistent Word wrap toggle in the note header for editing and reading.
 - Clearly named starter examples, a sample CSV, and reusable templates in fresh desktop vaults.
 
