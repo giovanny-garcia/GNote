@@ -14,3 +14,11 @@ export function joinNoteText(properties: string, body: string): string {
   }
   return properties + body;
 }
+
+export function startsWithNoteTitle(body: string, title: string): boolean {
+  const start = body.replace(/^(?:[ \t]*\r?\n)*/, "");
+  const atx = /^ {0,3}#[ \t]+([^\r\n]+)/.exec(start);
+  const setext = /^ {0,3}(\S[^\r\n]*)\r?\n {0,3}=+[ \t]*(?:\r?\n|$)/.exec(start);
+  const heading = atx ? atx[1].replace(/[ \t]+#+[ \t]*$/, "") : setext?.[1];
+  return heading?.trim() === title;
+}

@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Right sidebar controls for collapsing and reopening the panel.
 - A persistent Word wrap toggle in the note header for editing and reading.
 
+### Fixed
+
+- Show a leading Markdown heading only once in the editor when it matches the note title.
+
 ## [0.3.1] - 2026-12-13
 
 ### Fixed

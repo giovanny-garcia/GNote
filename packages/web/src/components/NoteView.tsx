@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api, subscribe, type NoteDetail, type RenderedPage } from "../api";
 import { Editor } from "../editor/Editor";
 import type { PreviewHost } from "../editor/livePreview";
+import { startsWithNoteTitle } from "../editor/noteText";
 import { Icon } from "../icons";
 import { go, open, patch, retarget, setMode, useLayout, type Tab } from "../store";
 import { attempt, findFile, findNote, notice, openLink, pending, toggleBookmark, useVault } from "../vault";
@@ -183,16 +184,40 @@ export function NoteView({ tab, pane, active }: { tab: Tab; pane: number; active
       { label: "Delete file", danger: true, action: () => void remove() },
     ]);
 
+  const titleInToolbar = !reading && startsWithNoteTitle(note.body, note.title);
+  const titleInput = (
+    <input
+      ref={titleRef}
+      className="inline-title"
+      aria-label="Note title"
+      value={title}
+      spellCheck={false}
+      onChange={(e) => setTitle(e.target.value)}
+      onBlur={() => void rename()}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          if (editor.current) editor.current.focus();
+          else e.currentTarget.blur();
+        }
+        if (e.key === "Escape") {
+          setTitle(note.title);
+          e.currentTarget.blur();
+        }
+      }}
+    />
+  );
+
   return (
     <div className="view">
-      <div className="view-header">
+      <div className={`view-header${titleInToolbar ? " has-toolbar-title" : ""}`}>
         <div className="view-header-nav">
           <button className="clickable-icon" disabled={!tab.back.length} onClick={() => go(-1)} title="Navigate back"><Icon name="arrow-left" /></button>
           <button className="clickable-icon" disabled={!tab.forward.length} onClick={() => go(1)} title="Navigate forward"><Icon name="arrow-right" /></button>
         </div>
         <div className="view-header-title">
           {folder && <span className="view-header-breadcrumb">{folder.split("/").join(" / ")} / </span>}
-          <span>{note.title}</span>
+          {titleInToolbar ? titleInput : <span>{note.title}</span>}
         </div>
         <div className="view-actions">
           <button
@@ -218,25 +243,7 @@ export function NoteView({ tab, pane, active }: { tab: Tab; pane: number; active
       </div>
       <div className={`view-content markdown-view${reading ? " is-reading" : ""}${layout.readableWidth ? " is-readable" : ""}${layout.wordWrap ? "" : " is-unwrapped"}`}>
         <div className="markdown-sizer">
-          <input
-            ref={titleRef}
-            className="inline-title"
-            value={title}
-            spellCheck={false}
-            onChange={(e) => setTitle(e.target.value)}
-            onBlur={() => void rename()}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                e.preventDefault();
-                if (editor.current) editor.current.focus();
-                else e.currentTarget.blur();
-              }
-              if (e.key === "Escape") {
-                setTitle(note.title);
-                e.currentTarget.blur();
-              }
-            }}
-          />
+          {!titleInToolbar && titleInput}
           {reading ? (
             <ReadingView page={page} noteId={note.id} />
           ) : (

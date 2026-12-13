@@ -215,6 +215,11 @@ code { font-family: var(--font-mono); font-size: 0.875em; }
 .empty-state-action:hover { text-decoration: underline; }
 .inline-title { display: block; width: 100%; font-size: 2em; font-weight: 700; color: var(--h-color); background: transparent; border: none; padding: 0; margin: 0 0 0.5em; font-family: var(--font-text); letter-spacing: -0.015em; }
 .inline-title:focus { border: none; }
+.has-toolbar-title { height: auto; min-height: 40px; flex-wrap: wrap; }
+.has-toolbar-title .view-header-title { display: flex; align-items: center; gap: 4px; min-width: 112px; }
+.has-toolbar-title .view-header-breadcrumb { overflow: hidden; text-overflow: ellipsis; max-width: 40%; }
+.has-toolbar-title .inline-title { flex: 1; min-width: 0; font: inherit; color: inherit; margin: 0; padding: 2px 4px; text-align: center; text-overflow: ellipsis; }
+.has-toolbar-title .view-actions { margin-inline-start: auto; }
 .note-aliases { color: var(--text-faint); font-size: 13px; margin: -8px 0 12px; }
 
 /* ---- editor ---- */

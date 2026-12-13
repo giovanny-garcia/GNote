@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { joinNoteText, splitNoteText } from "../src/editor/noteText";
+import { joinNoteText, splitNoteText, startsWithNoteTitle } from "../src/editor/noteText";
 
 describe("editing note text with read-only properties", () => {
   it("preserves the complete properties block when the body is replaced or deleted", () => {
@@ -21,6 +21,19 @@ describe("editing note text with read-only properties", () => {
   it("keeps Markdown without a leading properties block in the editor", () => {
     for (const raw of ["", "---\nAn opening rule", "Heading\n\n---\n\nText"]) {
       expect(splitNoteText(raw)).toEqual({ properties: "", body: raw });
+    }
+  });
+});
+
+describe("the leading note heading", () => {
+  it("matches the note title across common level-one heading styles", () => {
+    expect(startsWithNoteTitle("\r\n# Project log ##\r\n\r\nBody", "Project log")).toBe(true);
+    expect(startsWithNoteTitle("Project log\n===========\n", "Project log")).toBe(true);
+  });
+
+  it("keeps the app title visible for independent, later, or non-heading text", () => {
+    for (const body of ["# Weekly plan", "Intro\n\n# Project log", "## Project log", "    # Project log", "Project log"]) {
+      expect(startsWithNoteTitle(body, "Project log")).toBe(false);
     }
   });
 });
