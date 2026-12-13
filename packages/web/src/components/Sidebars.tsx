@@ -113,6 +113,16 @@ export function RightSidebar() {
             <Icon name={icon} />
           </button>
         ))}
+        <button
+          className="clickable-icon right-sidebar-collapse"
+          title="Collapse right sidebar"
+          onClick={() => {
+            patch({ rightOpen: false });
+            document.getElementById("right-sidebar-toggle")?.focus();
+          }}
+        >
+          <Icon name="chevron-right" />
+        </button>
       </div>
       <div className="side-dock-content">
         {!id ? (

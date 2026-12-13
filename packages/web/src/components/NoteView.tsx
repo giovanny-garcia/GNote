@@ -205,11 +205,18 @@ export function NoteView({ tab, pane, active }: { tab: Tab; pane: number; active
           >
             <Icon name={reading ? "pencil" : "book"} />
           </button>
+          <button
+            className={`clickable-icon word-wrap-toggle${layout.wordWrap ? " is-active" : ""}`}
+            aria-pressed={layout.wordWrap}
+            onClick={() => patch({ wordWrap: !layout.wordWrap })}
+          >
+            Word wrap
+          </button>
           <button className={`clickable-icon${bookmarked ? " is-active" : ""}`} title="Bookmark" onClick={() => void toggleBookmark(note.id)}><Icon name="bookmark" /></button>
           <button className="clickable-icon" title="More options" onClick={more}><Icon name="more" /></button>
         </div>
       </div>
-      <div className={`view-content markdown-view${reading ? " is-reading" : ""}${layout.readableWidth ? " is-readable" : ""}`}>
+      <div className={`view-content markdown-view${reading ? " is-reading" : ""}${layout.readableWidth ? " is-readable" : ""}${layout.wordWrap ? "" : " is-unwrapped"}`}>
         <div className="markdown-sizer">
           <input
             ref={titleRef}
@@ -237,6 +244,7 @@ export function NoteView({ tab, pane, active }: { tab: Tab; pane: number; active
               noteId={note.id}
               value={latest.current}
               live={layout.livePreview}
+              wordWrap={layout.wordWrap}
               host={host}
               onReady={(v) => (editor.current = v)}
               onChange={(raw) => {

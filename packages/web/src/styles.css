@@ -121,6 +121,7 @@ code { font-family: var(--font-mono); font-size: 0.875em; }
 
 .side-dock { display: flex; flex-direction: column; flex: 1; min-height: 0; }
 .side-dock-tabs { display: flex; gap: 2px; padding: 0 8px; height: var(--tab-height); align-items: center; border-bottom: 1px solid var(--background-modifier-border); flex-shrink: 0; }
+.right-sidebar-collapse { margin-inline-start: auto; }
 .side-dock-content { flex: 1; overflow: auto; padding: 4px 6px; min-height: 0; display: flex; flex-direction: column; }
 .mod-right .side-dock-content { padding-bottom: 32px; }
 .mod-right .side-dock-content > .pane-empty:only-child { margin: auto; text-align: center; }
@@ -191,8 +192,19 @@ code { font-family: var(--font-mono); font-size: 0.875em; }
 .view-header-title { flex: 1; text-align: center; font-size: 13px; color: var(--text-normal); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .view-header-breadcrumb { color: var(--text-faint); }
 .view-actions { display: flex; gap: 2px; }
+.word-wrap-toggle { font-size: 12px; white-space: nowrap; }
 .view-content { flex: 1; overflow: auto; padding: 0 32px 40vh; min-height: 0; position: relative; }
 .view-content.no-padding { padding: 0; overflow: hidden; }
+@media (max-width: 760px) {
+  .workspace-split.mod-left-split { min-width: 0; max-width: 21vw; }
+  .workspace-split.mod-right-split { max-width: 28vw; }
+  .mod-right .side-dock-tabs { gap: 0; padding-inline: 4px; overflow-x: auto; }
+  .mod-right .side-dock-tabs .clickable-icon { flex-shrink: 0; padding: 4px; }
+}
+@media (max-width: 660px) {
+  .view-header { height: auto; min-height: 40px; flex-wrap: wrap; }
+  .view-actions { margin-inline-start: auto; }
+}
 .markdown-sizer { margin: 0 auto; padding-top: 24px; }
 .is-readable .markdown-sizer { max-width: var(--line-width); }
 .page-content { max-width: 900px; margin: 0 auto; padding: 16px 0; line-height: 1.6; }
@@ -268,6 +280,7 @@ code { font-family: var(--font-mono); font-size: 0.875em; }
 .markdown-rendered h1 { font-size: 1.8em; }
 .markdown-rendered h2 { font-size: 1.5em; }
 .markdown-rendered h3 { font-size: 1.3em; }
+.is-reading.is-unwrapped .markdown-rendered { white-space: nowrap; overflow-wrap: normal; }
 .markdown-rendered > :first-child { margin-top: 0; }
 .markdown-rendered p { margin: 0 0 0.9em; }
 .markdown-rendered a.wikilink, .markdown-rendered a.internal-link { color: var(--link-color); }

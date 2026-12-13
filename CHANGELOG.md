@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Right sidebar controls for collapsing and reopening the panel.
+- A persistent Word wrap toggle in the note header for editing and reading.
+
 ## [0.3.1] - 2026-12-13
 
 ### Fixed

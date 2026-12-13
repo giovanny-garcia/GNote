@@ -23,6 +23,7 @@ export interface Layout {
   rightOpen: boolean;
   theme: "dark" | "light";
   livePreview: boolean;
+  wordWrap: boolean;
   readableWidth: boolean;
   expanded: string[];
   search: string;
@@ -44,6 +45,7 @@ function initial(): Layout {
     rightOpen: true,
     theme: matchMedia?.("(prefers-color-scheme: light)").matches ? "light" : "dark",
     livePreview: true,
+    wordWrap: true,
     readableWidth: true,
     expanded: [],
     search: "",

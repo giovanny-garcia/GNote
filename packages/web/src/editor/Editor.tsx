@@ -55,17 +55,19 @@ export interface EditorProps {
   noteId: string;
   value: string;
   live: boolean;
+  wordWrap: boolean;
   host: PreviewHost;
   onChange(text: string): void;
   onSave(): void;
   onReady?(view: EditorView | undefined): void;
 }
 
-export function Editor({ noteId, value, live, host, onChange, onSave, onReady }: EditorProps) {
+export function Editor({ noteId, value, live, wordWrap, host, onChange, onSave, onReady }: EditorProps) {
   const { properties, body } = splitNoteText(value);
   const el = useRef<HTMLDivElement>(null);
   const view = useRef<EditorView>(undefined);
   const mode = useRef(new Compartment());
+  const wrapping = useRef(new Compartment());
   const cb = useRef({ onChange, onSave, host, properties });
   cb.current = { onChange, onSave, host, properties };
 
@@ -88,7 +90,7 @@ export function Editor({ noteId, value, live, host, onChange, onSave, onReady }:
           closeBrackets(),
           search({ top: true }),
           highlightSelectionMatches(),
-          EditorView.lineWrapping,
+          wrapping.current.of(wordWrap ? EditorView.lineWrapping : []),
           markdown({ base: markdownLanguage, codeLanguages: languages }),
           syntaxHighlighting(highlight),
           autocompletion({ override: [wikilinkCompletion, tagCompletion], icons: false }),
@@ -159,6 +161,10 @@ export function Editor({ noteId, value, live, host, onChange, onSave, onReady }:
   useEffect(() => {
     view.current?.dispatch({ effects: mode.current.reconfigure(livePreview(cb.current.host, live)) });
   }, [live]);
+
+  useEffect(() => {
+    view.current?.dispatch({ effects: wrapping.current.reconfigure(wordWrap ? EditorView.lineWrapping : []) });
+  }, [wordWrap]);
 
   useEffect(() => {
     const v = view.current;
