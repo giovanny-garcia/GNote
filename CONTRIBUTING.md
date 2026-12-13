@@ -28,9 +28,11 @@ npm test             # run the vitest suite across all packages
 npm run typecheck    # type-check everything without emitting
 npm run verify       # architecture + typecheck + tests + build
 npm run gnote        # run the CLI from source via tsx
-npm run dev:server   # API + web on examples/vault with hot reload
-npm run dev:web      # Vite dev server on :5173 (proxies /api)
+npm run dev          # live web UI and API using a persistent scratch vault
 ```
+
+See the [development loop](docs/development-loop.md) for dev preview, bug triage,
+and release checks. See the [roadmap](ROADMAP.md) for the 1.0 scope.
 
 ## Monorepo layout
 

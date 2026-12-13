@@ -41,7 +41,7 @@ function Shell() {
 
   useEffect(() => {
     const v = activeTab(layout).view;
-    document.title = `${viewTitle(v, vault.notes)} - ${vault.root.split(/[\\/]/).pop() || "GNote"} - GNote`;
+    document.title = `${viewTitle(v, vault.notes)} - ${vault.root.split(/[\\/]/).pop() || "GNote"} - ${import.meta.env.DEV ? "GNote Dev" : "GNote"}`;
   }, [layout, vault]);
 
   const vaultName = vault.root.split(/[\\/]/).filter(Boolean).pop() ?? "vault";

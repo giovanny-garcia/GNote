@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "composite": false,
+    "noEmit": true,
+    "paths": {
+      "@gnote/*": ["./packages/*/src/index.ts"]
+    }
+  },
+  "include": ["scripts/dev.ts"]
+}

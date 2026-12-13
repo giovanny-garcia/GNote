@@ -38,10 +38,11 @@
   ],
   "scripts": {
     "build": "tsc -b && npm run build -w @gnote/web",
-    "typecheck": "tsc -b && npm run typecheck -w @gnote/web",
+    "typecheck": "tsc -b && npm run typecheck -w @gnote/web && tsc -p tsconfig.dev.json",
     "test": "vitest run",
     "test:watch": "vitest",
     "gnote": "tsx packages/cli/src/bin.ts",
+    "dev": "tsx watch --tsconfig tsconfig.dev.json scripts/dev.ts",
     "dev:server": "tsx watch packages/cli/src/bin.ts serve --vault examples/vault",
     "dev:web": "npm run dev -w @gnote/web",
     "clean": "tsc -b --clean && rm -rf packages/web/dist",
@@ -58,6 +59,7 @@
     "electron-builder": "^26.0.12",
     "tsx": "^4.21.0",
     "typescript": "~5.9.3",
+    "vite": "^8.3.4",
     "vitest": "^4.0.18"
   },
   "overrides": {
