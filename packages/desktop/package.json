@@ -60,7 +60,17 @@
       },
       {
         "from": "../../examples/vault",
-        "to": "vault-template"
+        "to": "vault-template",
+        "filter": [
+          "GNote Example - *.md",
+          "addendum/**/*.md",
+          "concepts/**/*.md",
+          "equipment/**/*.md",
+          "journal/2026-10-01-vibration.md",
+          "systems/**/*.md",
+          "templates/GNote Template - *.md",
+          "datasets/GNote Example - Instruments.csv"
+        ]
       }
     ],
     "win": {

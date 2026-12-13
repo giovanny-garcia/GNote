@@ -18,17 +18,21 @@ function resolveVault() {
         if (cfg.vault) dir = cfg.vault;
     } catch { /* no config yet — default */ }
     fs.mkdirSync(dir, { recursive: true });
-    if (!fs.readdirSync(dir).some((f) => f.endsWith('.md') || f === '.gnote')) {
-        const tmpl = process.resourcesPath
+    if (fs.readdirSync(dir).length === 0) {
+        const tmpl = app.isPackaged
             ? path.join(process.resourcesPath, 'vault-template')
             : path.join(__dirname, '..', '..', 'examples', 'vault');
-        try { fs.cpSync(tmpl, dir, { recursive: true }); } catch { /* empty vault is fine */ }
+        try {
+            fs.cpSync(tmpl, dir, { recursive: true, force: false });
+        } catch (error) {
+            console.warn('[gnote-desktop] Could not copy the starter vault:', error);
+        }
     }
     return dir;
 }
 
 function webRoot() {
-    return process.resourcesPath
+    return app.isPackaged
         ? path.join(process.resourcesPath, 'web')
         : path.join(__dirname, '..', 'web', 'dist');
 }

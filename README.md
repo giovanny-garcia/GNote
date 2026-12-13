@@ -47,6 +47,10 @@ Not built: mobile apps, multiplayer collaboration, hosted sync, end-to-end encry
 - **Desktop:** Electron, electron-builder, electron-updater
 - **Tests/build:** Vitest, TypeScript project references, npm workspaces
 
+## Desktop starter files
+
+The Windows release includes starter files for an empty vault. Open **GNote Example - Start Here** in the Files panel for the feature tour. Use **Templates: Create new note from template** in the command palette to start a new note from one of the bundled **GNote Template** files.
+
 ## Quick start
 
 Requires Node.js 22.12 or newer.
@@ -112,7 +116,7 @@ npm run gnote -- -v examples/vault list
 npm run gnote -- -v examples/vault search 'tag:component cost>3000'
 npm run gnote -- -v examples/vault vars "Pump P-101"
 npm run gnote -- -v examples/vault graph "Pump P-101" -d 2 -f mermaid
-npm run gnote -- -v examples/vault import examples/datasets/instruments.csv --title "{{tag}} {{type}}" --key tag
+npm run gnote -- -v examples/vault import "examples/vault/datasets/GNote Example - Instruments.csv" --title "{{tag}} {{type}}" --key tag
 npm run gnote -- -v examples/vault export tag:component -o components.csv --columns title,cost,shaft_kw
 npm run gnote -- -v examples/vault check
 ```
