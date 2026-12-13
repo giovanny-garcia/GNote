@@ -1,6 +1,6 @@
 {
   "name": "@gnote/variables",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "private": true,
   "description": "Variable flow: frontmatter fields, computed =expressions, cross-note references and {{interpolation}}.",
   "license": "MIT",
@@ -25,10 +25,10 @@
     "node": ">=22.12"
   },
   "dependencies": {
-    "@gnote/core": "0.3.1"
+    "@gnote/core": "0.3.2"
   },
   "devDependencies": {
-    "@gnote/graph": "0.3.1",
-    "@gnote/search": "0.3.1"
+    "@gnote/graph": "0.3.2",
+    "@gnote/search": "0.3.2"
   }
 }

@@ -395,7 +395,8 @@ examples/vault/petal/
 examples/vault/inbox/
 examples/vault/attachments/
 examples/vault/journal/*
-!examples/vault/journal/2026-10-01-vibration.md
+/examples/vault/GNote Examples/journal/*
+!examples/vault/GNote Examples/journal/2026-10-01-vibration.md
 
 # Local development vault
 /.gnote-dev/

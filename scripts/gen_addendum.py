@@ -2,7 +2,7 @@
 # Clean Architecture (Martin) + Design Patterns (GoF) topic notes.
 import pathlib
 
-VAULT = pathlib.Path("examples/vault/addendum")
+VAULT = pathlib.Path("examples/vault/GNote Examples/addendum")
 
 PATTERNS = {
     # slug: (title, category, intent, use_when, tradeoffs, related)

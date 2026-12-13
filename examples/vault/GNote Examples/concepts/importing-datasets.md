@@ -4,10 +4,10 @@ title: Importing Datasets
 tags: [concept, howto]
 ---
 
-In the desktop app, open Datasets and select **GNote Example - Instruments.csv** in your vault's **datasets** folder. From a source checkout, use:
+In the desktop app, open Datasets and select **GNote Example - Instruments.csv** in **GNote Examples / datasets**. From a source checkout, use:
 
 ```bash
-gnote import "examples/vault/datasets/GNote Example - Instruments.csv" --vault examples/vault \
+gnote import "examples/vault/GNote Examples/datasets/GNote Example - Instruments.csv" --vault examples/vault \
   --title "{{tag}} {{type}}" --key tag --links loop --tags instrument --folder instruments
 ```
 

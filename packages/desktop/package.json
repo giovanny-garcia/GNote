@@ -1,6 +1,6 @@
 {
   "name": "@gnote/desktop",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "private": true,
   "description": "Electron desktop shell for GNote â€” packaged installer with one-click updates from GitHub Releases.",
   "license": "MIT",
@@ -18,8 +18,8 @@
     "dist:publish": "npm run bundle && electron-builder --publish always"
   },
   "dependencies": {
-    "@gnote/server": "0.3.1",
-    "@gnote/workspace": "0.3.1",
+    "@gnote/server": "0.3.2",
+    "@gnote/workspace": "0.3.2",
     "electron-updater": "^6.6.2"
   },
   "devDependencies": {
@@ -62,14 +62,9 @@
         "from": "../../examples/vault",
         "to": "vault-template",
         "filter": [
-          "GNote Example - *.md",
-          "addendum/**/*.md",
-          "concepts/**/*.md",
-          "equipment/**/*.md",
-          "journal/2026-10-01-vibration.md",
-          "systems/**/*.md",
-          "templates/GNote Template - *.md",
-          "datasets/GNote Example - Instruments.csv"
+          "GNote Examples/**/*.md",
+          "GNote Examples/datasets/GNote Example - Instruments.csv",
+          "templates/GNote Template - *.md"
         ]
       }
     ],

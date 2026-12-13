@@ -7,11 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-13
+
 ### Added
 
 - A persistent top-right toggle for collapsing and reopening the right sidebar.
 - A persistent Word wrap toggle in the note header for editing and reading.
-- Clearly named starter examples, a sample CSV, and reusable templates in fresh desktop vaults.
+- A **GNote Examples** folder with a linked feature tour and sample CSV, plus reusable templates in the **templates** folder on first launch.
 
 ### Fixed
 
